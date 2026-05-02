@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Task Manager</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app" class="app-shell"></main>
+    <template id="auth-template">
+      <section class="auth-layout">
+        <div class="auth-panel">
+          <div class="brand-block">
+            <span class="brand-mark">TT</span>
+            <div>
+              <p class="eyebrow">Team Task Manager</p>
+              <h1>Assign work with clarity. Track every reply.</h1>
+            </div>
+          </div>
+
+          <div class="screen-preview" aria-hidden="true">
+            <div class="preview-topline">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="preview-metrics">
+              <div><strong>24</strong><span>Total</span></div>
+              <div><strong>07</strong><span>Pending</span></div>
+              <div><strong>15</strong><span>Done</span></div>
+            </div>
+            <div class="preview-task">
+              <span class="preview-rail"></span>
+              <div>
+                <strong>Prepare release checklist</strong>
+                <p>Assigned to Priya. Due today.</p>
+              </div>
+              <em>In Progress</em>
+            </div>
+            <div class="preview-task is-muted">
+              <span class="preview-rail green"></span>
+              <div>
+                <strong>Send client update</strong>
+                <p>Reply received 12 min ago.</p>
+              </div>
+              <em>Completed</em>
+            </div>
+          </div>
+
+          <div class="role-preview" aria-label="Application roles">
+            <article>
+              <strong>Team leader</strong>
+              <span>Create projects, add team members, assign tasks, and review replies.</span>
+            </article>
+            <article>
+              <strong>Team member</strong>
+              <span>See assigned tasks, update progress, and send replies or doubts.</span>
+            </article>
+          </div>
+        </div>
+
+        <section class="auth-card" aria-label="Authentication">
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button class="tab is-active" data-auth-mode="login" type="button">Sign in</button>
+            <button class="tab" data-auth-mode="signup" type="button">Sign up</button>
+          </div>
+
+          <form id="auth-form" class="stack">
+            <div class="form-heading">
+              <h2 id="auth-title">Welcome back</h2>
+              <p id="auth-subtitle">Sign in with your team account.</p>
+            </div>
+
+            <label class="field signup-only is-hidden">
+              <span>Name</span>
+              <input name="name" autocomplete="name" placeholder="Your full name" />
+            </label>
+
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" placeholder="you@company.com" required />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input name="password" type="password" autocomplete="current-password" placeholder="Minimum 8 characters" required />
+            </label>
+
+            <label class="field compact-field">
+              <span>API URL</span>
+              <input name="apiBase" placeholder="http://127.0.0.1:8000" />
+            </label>
+
+            <button class="primary-button" type="submit">Sign in</button>
+            <p id="auth-message" class="form-message" aria-live="polite"></p>
+            <p class="quiet-note">The first registered user becomes the team leader. New accounts after that become team members.</p>
+          </form>
+        </section>
+      </section>
+    </template>
+
+    <template id="dashboard-template">
+      <section class="workspace">
+        <aside class="sidebar">
+          <div class="brand-row">
+            <span class="brand-mark">TT</span>
+            <div>
+              <strong>Task Manager</strong>
+              <span id="current-role">Workspace</span>
+            </div>
+          </div>
+          <nav class="side-nav" aria-label="Workspace navigation">
+            <button class="side-link is-active" data-view="overview" type="button">Overview</button>
+            <button class="side-link leader-only" data-view="assign" type="button">Assign task</button>
+            <button class="side-link leader-only" data-view="team" type="button">Team</button>
+            <button class="side-link member-only" data-view="mytasks" type="button">My tasks</button>
+          </nav>
+          <button id="logout-button" class="ghost-button" type="button">Sign out</button>
+        </aside>
+
+        <section class="main-area">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow" id="workspace-label">Workspace</p>
+              <h1 id="workspace-title">Overview</h1>
+            </div>
+            <div class="topbar-actions">
+              <button id="refresh-button" class="secondary-button" type="button">Refresh</button>
+              <div class="user-chip">
+                <span id="user-initials"></span>
+                <div>
+                  <strong id="user-name"></strong>
+                  <span id="user-email"></span>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section id="alerts" class="alerts" aria-live="polite"></section>
+          <section id="view-root"></section>
+        </section>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
